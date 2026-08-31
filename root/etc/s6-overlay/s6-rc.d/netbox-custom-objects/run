@@ -1,0 +1,10 @@
+#!/usr/bin/with-contenv bash
+
+set -e
+
+package="netboxlabs-netbox-custom-objects"
+requirement="netboxlabs-netbox-custom-objects==0.6.1"
+
+if ! pip show "${package}" >/dev/null 2>&1; then
+    printf '%s\n' "${requirement}" >> /mod-pip-packages-to-install.list
+fi
