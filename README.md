@@ -6,9 +6,17 @@ already present.
 
 ## Compatibility
 
-Plugin version 0.6.1 supports NetBox 4.5.2 through 4.7.x and requires Python
-3.10 or newer. It is compatible with the LinuxServer.io NetBox image running
-NetBox Community v4.6.5.
+The deployment target is recorded in `compatibility-target.json` (NetBox
+4.7.0, Python 3.12.14). Before a pull request can be published, CI checks the
+pinned plugin version against the upstream
+[`COMPATIBILITY.md`](https://github.com/netboxlabs/netbox-custom-objects/blob/main/COMPATIBILITY.md)
+matrix. Missing or ambiguous matrix entries and incompatible targets fail
+closed.
+
+Renovate uses its standard regex custom manager and PyPI datasource to track
+the exact plugin pin in the mod startup script. Updates are proposed as
+non-automerge pull requests; the compatibility check runs before the existing
+tag/manual build-and-publish workflow can publish an image.
 
 ## Build
 
@@ -28,7 +36,8 @@ DOCKER_MODS=ghcr.io/ovizii/netbox-custom-objects-docker-mod:0.6.1
 ```
 
 This repository intentionally does not modify production Compose or container
-configuration.
+configuration. Updating the published mod does not change any deployed
+`DOCKER_MODS` reference; production adoption is a separate reviewed change.
 
 ## Rollback
 
