@@ -3,7 +3,7 @@
 set -e
 
 package="netboxlabs-netbox-custom-objects"
-requirement="netboxlabs-netbox-custom-objects==0.6.1"
+requirement="netboxlabs-netbox-custom-objects==0.7.2"
 
 if ! pip show "${package}" >/dev/null 2>&1; then
     printf '%s\n' "${requirement}" >> /mod-pip-packages-to-install.list
