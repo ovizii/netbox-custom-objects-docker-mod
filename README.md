@@ -1,7 +1,7 @@
 # NetBox Custom Objects Docker Mod
 
 This local Docker Mod queues the LinuxServer.io NetBox plugin distribution
-`netboxlabs-netbox-custom-objects==0.6.1` for installation when it is not
+`netboxlabs-netbox-custom-objects==1.0.1` for installation when it is not
 already present.
 
 ## Compatibility
@@ -23,16 +23,16 @@ tag/manual build-and-publish workflow can publish an image.
 From this directory:
 
 ```sh
-docker build -t <registry>/<namespace>/netbox-custom-objects-docker-mod:0.6.1 .
+docker build -t <registry>/<namespace>/netbox-custom-objects-docker-mod:1.0.1 .
 ```
 
 Registry image reference:
-`ghcr.io/ovizii/netbox-custom-objects-docker-mod:0.6.1`
+`ghcr.io/ovizii/netbox-custom-objects-docker-mod:1.0.1`
 
 Use it through the LinuxServer.io container's `DOCKER_MODS` setting:
 
 ```text
-DOCKER_MODS=ghcr.io/ovizii/netbox-custom-objects-docker-mod:0.6.1
+DOCKER_MODS=ghcr.io/ovizii/netbox-custom-objects-docker-mod:1.0.1
 ```
 
 This repository intentionally does not modify production Compose or container
